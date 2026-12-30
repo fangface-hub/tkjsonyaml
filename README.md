@@ -36,6 +36,21 @@ JSON/YAML parsing, serialization, and schema helpers are provided by
 automatically as a dependency. Existing `tkjsonyaml.codec` and
 `tkjsonyaml.schema` imports remain available as compatibility exports.
 
+## API documentation
+
+The [API documentation](https://fangface-hub.github.io/tkjsonyaml/) is
+generated from the Python docstrings with Sphinx and includes HTML and PDF
+versions. To build both locally, install the docs dependencies and LaTeX tools:
+
+```bash
+uv sync --group docs
+sudo apt-get install latexmk texlive-latex-recommended texlive-latex-extra texlive-fonts-recommended texlive-plain-generic
+bash docs/build.sh
+```
+
+The generated files are in `docs/_build/html`; open `index.html` for the HTML
+documentation or `tkjsonyaml.pdf` for the PDF.
+
 ## Usage
 
 ```python
@@ -176,7 +191,8 @@ Runtime dependencies and their licenses:
 | [treeviewex](https://github.com/fangface-hub/treeviewex) | >=1.2.2 | MIT |
 
 Development-only dependency: [pytest](https://github.com/pytest-dev/pytest)
-(MIT). Transitive dependencies (including `jsonschema`, `attrs`, `referencing`,
+(MIT). Documentation dependency: [Sphinx](https://www.sphinx-doc.org/) (BSD-2-Clause).
+Transitive dependencies (including `jsonschema`, `attrs`, `referencing`,
 `rpds-py`) keep their own licenses; list the full installed set with
 `pip show <package>` or `uv pip list`.
 
